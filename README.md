@@ -1,5 +1,7 @@
 # handoff-sync
 
+[![CI](https://github.com/OfficialJCastillo/handoff-sync/actions/workflows/ci.yml/badge.svg)](https://github.com/OfficialJCastillo/handoff-sync/actions/workflows/ci.yml)
+
 A deterministic routing service for handing structured operational work to the right downstream queue, issue tracker, or notification channel.
 
 ## Overview
@@ -14,6 +16,12 @@ A deterministic routing service for handing structured operational work to the r
 - support dry-run preview before simulated dispatch
 
 This repo is intentionally local-first and adapter-driven so its integration logic stays inspectable without depending on live external APIs.
+
+## Demo Snapshot
+
+Tiny browser demo preview:
+
+![handoff-sync demo snapshot](docs/handoff-sync-demo-snapshot.svg)
 
 ## V1 Scope
 
@@ -119,6 +127,23 @@ It then previews or simulates the handoff decision without requiring a separate 
 - This project complements `ops-intake-hub` by taking normalized work and deciding where it should be sent.
 - It complements `workflow-copilot` by focusing on downstream delivery rather than planning quality.
 - It complements `rag-eval-lab` by demonstrating adapter-oriented backend integration design instead of evaluation infrastructure.
+
+## GitHub Setup Notes
+
+Suggested repo description:
+
+`Deterministic routing service for handing structured operational work to the right downstream queue, issue tracker, or notification channel.`
+
+Suggested topics:
+
+- `integrations`
+- `routing`
+- `workflow`
+- `fastapi`
+- `python`
+- `operations`
+- `handoff`
+- `api`
 
 ## Roadmap
 
