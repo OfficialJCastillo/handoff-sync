@@ -1,0 +1,71 @@
+<svg width="1280" height="860" viewBox="0 0 1280 860" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1280" height="860" fill="#EEF1F8"/>
+  <rect width="1280" height="860" fill="url(#bg)"/>
+  <circle cx="156" cy="126" r="168" fill="#DDE6FF"/>
+  <rect x="84" y="78" width="1112" height="704" rx="36" fill="#FCFCFF" stroke="#CCD5EA" stroke-width="2"/>
+
+  <text x="124" y="138" fill="#315FDD" font-family="Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="2.8">DETERMINISTIC ROUTING AFTER TRIAGE</text>
+  <text x="124" y="196" fill="#182136" font-family="Georgia, serif" font-size="52" font-weight="700">handoff-sync demo UI</text>
+  <text x="124" y="236" fill="#5C667E" font-family="Arial, sans-serif" font-size="22">Send structured work to the right queue, issue flow, or notification path before real integrations turn on.</text>
+
+  <rect x="124" y="286" width="374" height="446" rx="28" fill="#FCFCFF" stroke="#CCD5EA" stroke-width="2"/>
+  <text x="152" y="330" fill="#5C667E" font-family="Arial, sans-serif" font-size="18">Title</text>
+  <rect x="152" y="344" width="318" height="48" rx="16" fill="white" stroke="#CCD5EA"/>
+  <text x="170" y="374" fill="#182136" font-family="Arial, sans-serif" font-size="18">Customer outage needs engineering escalation</text>
+
+  <text x="152" y="428" fill="#5C667E" font-family="Arial, sans-serif" font-size="18">Category / Priority</text>
+  <rect x="152" y="442" width="150" height="48" rx="16" fill="white" stroke="#CCD5EA"/>
+  <text x="186" y="472" fill="#182136" font-family="Arial, sans-serif" font-size="18">incident</text>
+  <rect x="320" y="442" width="150" height="48" rx="16" fill="white" stroke="#CCD5EA"/>
+  <text x="366" y="472" fill="#182136" font-family="Arial, sans-serif" font-size="18">critical</text>
+
+  <text x="152" y="526" fill="#5C667E" font-family="Arial, sans-serif" font-size="18">Details</text>
+  <rect x="152" y="540" width="318" height="110" rx="18" fill="white" stroke="#CCD5EA"/>
+  <text x="170" y="572" fill="#182136" font-family="Arial, sans-serif" font-size="17">Billing customers are blocked and support</text>
+  <text x="170" y="598" fill="#182136" font-family="Arial, sans-serif" font-size="17">needs a routed handoff into the incident</text>
+  <text x="170" y="624" fill="#182136" font-family="Arial, sans-serif" font-size="17">response channel immediately.</text>
+
+  <rect x="152" y="676" width="154" height="44" rx="22" fill="url(#button)"/>
+  <text x="184" y="704" fill="white" font-family="Arial, sans-serif" font-size="18" font-weight="700">Preview handoff</text>
+  <rect x="316" y="676" width="154" height="44" rx="22" fill="white" stroke="#CCD5EA"/>
+  <text x="355" y="704" fill="#182136" font-family="Arial, sans-serif" font-size="18" font-weight="700">Simulate route</text>
+
+  <rect x="530" y="286" width="626" height="446" rx="28" fill="#FCFCFF" stroke="#CCD5EA" stroke-width="2"/>
+  <text x="562" y="330" fill="#182136" font-family="Georgia, serif" font-size="32" font-weight="700">Handoff decision</text>
+
+  <rect x="562" y="354" width="168" height="36" rx="18" fill="#DDE6FF"/>
+  <text x="588" y="377" fill="#203F93" font-family="Arial, sans-serif" font-size="16" font-weight="700">incident-bridge</text>
+  <rect x="744" y="354" width="168" height="36" rx="18" fill="#DDE6FF"/>
+  <text x="770" y="377" fill="#203F93" font-family="Arial, sans-serif" font-size="16" font-weight="700">slack_notification</text>
+  <rect x="926" y="354" width="164" height="36" rx="18" fill="#DDE6FF"/>
+  <text x="966" y="377" fill="#203F93" font-family="Arial, sans-serif" font-size="16" font-weight="700">preview</text>
+
+  <text x="562" y="428" fill="#182136" font-family="Arial, sans-serif" font-size="18">Route this incident item to incident-bridge using the</text>
+  <text x="562" y="456" fill="#182136" font-family="Arial, sans-serif" font-size="18">slack_notification adapter so the receiving team gets</text>
+  <text x="562" y="484" fill="#182136" font-family="Arial, sans-serif" font-size="18">a normalized handoff.</text>
+
+  <rect x="562" y="524" width="262" height="156" rx="18" fill="#F1F5FF"/>
+  <text x="584" y="556" fill="#5C667E" font-family="Arial, sans-serif" font-size="18">Warnings</text>
+  <text x="584" y="586" fill="#182136" font-family="Arial, sans-serif" font-size="16">• High-priority items should be</text>
+  <text x="584" y="610" fill="#182136" font-family="Arial, sans-serif" font-size="16">  acknowledged before async delays</text>
+  <text x="584" y="634" fill="#182136" font-family="Arial, sans-serif" font-size="16">• Incident handoffs may still require</text>
+  <text x="584" y="658" fill="#182136" font-family="Arial, sans-serif" font-size="16">  a mirrored issue later</text>
+
+  <rect x="850" y="524" width="272" height="156" rx="18" fill="#F1F5FF"/>
+  <text x="872" y="556" fill="#5C667E" font-family="Arial, sans-serif" font-size="18">Generated payload</text>
+  <text x="872" y="586" fill="#182136" font-family="Courier New, monospace" font-size="15">subject: [CRITICAL] Customer outage...</text>
+  <text x="872" y="612" fill="#182136" font-family="Courier New, monospace" font-size="15">target: #incident-response</text>
+  <text x="872" y="638" fill="#182136" font-family="Courier New, monospace" font-size="15">owner: support_lead</text>
+  <text x="872" y="664" fill="#182136" font-family="Courier New, monospace" font-size="15">labels: incident, critical</text>
+
+  <defs>
+    <linearGradient id="bg" x1="640" y1="0" x2="640" y2="860" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8FAFF"/>
+      <stop offset="1" stop-color="#EEF1F8"/>
+    </linearGradient>
+    <linearGradient id="button" x1="152" y1="698" x2="306" y2="698" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#315FDD"/>
+      <stop offset="1" stop-color="#4B57C7"/>
+    </linearGradient>
+  </defs>
+</svg>
