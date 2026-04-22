@@ -23,7 +23,12 @@ class HandoffDecision(BaseModel):
     destination: str
     adapter: str
     target: str
+    matched_rule_id: str
     rationale: str
+    routing_rationale: list[str]
+    adapter_behavior: str
+    required_fields: list[str]
+    missing_fields: list[str]
     warnings: list[str]
     payload: HandoffPayload
     delivery_mode: str = "preview"
@@ -40,4 +45,20 @@ class HandoffRule(BaseModel):
     destination: str
     adapter: str
     target: str
+    required_fields: list[str]
+    routing_signals: list[str]
+    warning_signals: list[str]
+    adapter_behavior: str
 
+
+class HandoffAdapterContract(BaseModel):
+    adapter: str
+    behavior: str
+    delivery_modes: list[str]
+    generated_payload: list[str]
+
+
+class HandoffRulesResponse(BaseModel):
+    delivery_modes: list[str]
+    adapter_contracts: list[HandoffAdapterContract]
+    rules: list[HandoffRule]

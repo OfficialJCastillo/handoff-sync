@@ -2,7 +2,7 @@ from app.api.demo_ui import render_demo_ui
 from app.schemas.models import HandoffDecision
 from app.schemas.models import HandoffDispatchResult
 from app.schemas.models import HandoffRequest
-from app.schemas.models import HandoffRule
+from app.schemas.models import HandoffRulesResponse
 from app.services.router import HandoffRouter
 from fastapi import APIRouter
 
@@ -21,8 +21,8 @@ def health() -> dict[str, str]:
     return {"status": "ok"}
 
 
-@router.get("/handoff/rules", response_model=list[HandoffRule])
-def list_rules() -> list[HandoffRule]:
+@router.get("/handoff/rules", response_model=HandoffRulesResponse)
+def list_rules() -> HandoffRulesResponse:
     return handoff_router.rules()
 
 
@@ -34,4 +34,3 @@ def preview_handoff(request: HandoffRequest) -> HandoffDecision:
 @router.post("/handoff/route", response_model=HandoffDispatchResult)
 def route_handoff(request: HandoffRequest) -> HandoffDispatchResult:
     return handoff_router.route(request)
-

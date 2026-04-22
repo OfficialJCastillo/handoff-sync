@@ -117,6 +117,10 @@ def render_demo_ui() -> HTMLResponse:
       background: rgba(255, 255, 255, 0.55);
       line-height: 1.5;
     }
+    .section-divider {
+      border-top: 1px solid var(--border);
+      margin: 22px 0;
+    }
     .result-grid {
       display: grid;
       gap: 16px;
@@ -223,6 +227,11 @@ def render_demo_ui() -> HTMLResponse:
         <div id="results" class="placeholder">
           Preview a handoff to see the selected destination, target payload, warnings, and routing rationale.
         </div>
+        <div class="section-divider"></div>
+        <h2>Routing rules</h2>
+        <div id="rules" class="placeholder">
+          Loading active routing rules, adapter contracts, and dry-run behavior from <code>GET /handoff/rules</code>.
+        </div>
       </section>
     </section>
   </main>
@@ -230,7 +239,17 @@ def render_demo_ui() -> HTMLResponse:
   <script>
     const statusNode = document.getElementById("status");
     const resultNode = document.getElementById("results");
+    const rulesNode = document.getElementById("rules");
     const buttons = document.querySelectorAll("[data-mode]");
+
+    function escapeHtml(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
+    }
 
     function payload() {
       return {
@@ -259,24 +278,71 @@ def render_demo_ui() -> HTMLResponse:
       resultNode.innerHTML = `
         <section class="card full">
           <div class="badge-row">
-            <span class="badge">Destination: ${data.destination}</span>
-            <span class="badge">Adapter: ${data.adapter}</span>
-            <span class="badge">Target: ${data.target}</span>
-            <span class="badge">Mode: ${data.delivery_mode}</span>
+            <span class="badge">Destination: ${escapeHtml(data.destination)}</span>
+            <span class="badge">Adapter: ${escapeHtml(data.adapter)}</span>
+            <span class="badge">Target: ${escapeHtml(data.target)}</span>
+            <span class="badge">Rule: ${escapeHtml(data.matched_rule_id)}</span>
+            <span class="badge">Mode: ${escapeHtml(data.delivery_mode)}</span>
           </div>
-          <p>${data.rationale}</p>
-          ${data.dispatch_id ? `<p><strong>Dispatch ID:</strong> ${data.dispatch_id}</p>` : ""}
-          ${data.status ? `<p><strong>Status:</strong> ${data.status}</p>` : ""}
+          <p>${escapeHtml(data.rationale)}</p>
+          <p><strong>Adapter behavior:</strong> ${escapeHtml(data.adapter_behavior)}</p>
+          ${data.dispatch_id ? `<p><strong>Dispatch ID:</strong> ${escapeHtml(data.dispatch_id)}</p>` : ""}
+          ${data.status ? `<p><strong>Status:</strong> ${escapeHtml(data.status)}</p>` : ""}
         </section>
         <section class="card">
           <h3>Warnings</h3>
-          ${renderList(data.warnings)}
+          ${renderList(data.warnings.map(escapeHtml))}
+        </section>
+        <section class="card">
+          <h3>Missing fields</h3>
+          ${renderList(data.missing_fields.map(escapeHtml))}
+        </section>
+        <section class="card full">
+          <h3>Routing rationale</h3>
+          ${renderList(data.routing_rationale.map(escapeHtml))}
         </section>
         <section class="card full">
           <h3>Generated payload</h3>
-          <pre>${JSON.stringify(data.payload, null, 2)}</pre>
+          <pre>${escapeHtml(JSON.stringify(data.payload, null, 2))}</pre>
         </section>
       `;
+    }
+
+    function renderRules(data) {
+      const ruleItems = data.rules.map((rule) => `
+        <strong>${escapeHtml(rule.rule_id)}</strong>
+        routes to ${escapeHtml(rule.destination)} through ${escapeHtml(rule.adapter)}
+        when ${escapeHtml(rule.when)}. Required fields: ${escapeHtml(rule.required_fields.join(", "))}.
+      `);
+      const adapterItems = data.adapter_contracts.map((contract) => `
+        <strong>${escapeHtml(contract.adapter)}</strong>: ${escapeHtml(contract.behavior)}
+      `);
+      const modes = data.delivery_modes.map(escapeHtml);
+
+      rulesNode.className = "result-grid";
+      rulesNode.innerHTML = `
+        <section class="card">
+          <h3>Delivery modes</h3>
+          ${renderList(modes)}
+        </section>
+        <section class="card">
+          <h3>Adapter contracts</h3>
+          ${renderList(adapterItems)}
+        </section>
+        <section class="card full">
+          <h3>Routing rules</h3>
+          ${renderList(ruleItems)}
+        </section>
+      `;
+    }
+
+    async function loadRules() {
+      const response = await fetch("/handoff/rules");
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error("Unable to load handoff rules.");
+      }
+      renderRules(data);
     }
 
     async function submit(mode) {
@@ -308,9 +374,13 @@ def render_demo_ui() -> HTMLResponse:
     buttons.forEach((button) => {
       button.addEventListener("click", () => submit(button.dataset.mode));
     });
+
+    loadRules().catch((error) => {
+      rulesNode.className = "placeholder";
+      rulesNode.textContent = error.message;
+    });
   </script>
 </body>
 </html>
         """
     )
-

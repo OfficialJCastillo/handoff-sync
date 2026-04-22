@@ -29,7 +29,8 @@ Tiny browser demo preview:
 - Deterministic routing with no hosted dependencies
 - Preview and simulated dispatch flows
 - Adapter-style destinations for GitHub issues, queue records, tickets, Slack-style notifications, and email messages
-- Rules listing endpoint for auditability
+- Rules listing endpoint for delivery modes, adapter contracts, required fields, and routing signals
+- Decision metadata with matched rule ID, adapter behavior, required fields, missing fields, and routing rationale
 - Tiny browser demo at `GET /`
 - Smoke tests and GitHub Actions CI
 
@@ -51,7 +52,7 @@ handoff-sync/
 
 1. Submit a structured work item with category, priority, owner, and optional tags.
 2. The service selects a destination such as an incident channel, GitHub issue queue, or operations inbox.
-3. It returns routing rationale, warnings, and the normalized payload that would be sent.
+3. It returns the matched rule ID, routing rationale, missing fields, warnings, and the normalized payload that would be sent.
 4. A caller can preview the handoff or simulate the dispatch path before enabling real adapters.
 
 ## How To Run
@@ -84,7 +85,21 @@ http://127.0.0.1:8000/
   "destination": "engineering-issue-intake",
   "adapter": "github_issue",
   "target": "engineering/triage",
+  "matched_rule_id": "bug-report-github",
   "rationale": "Route this bug report item to engineering-issue-intake using the github_issue adapter so the receiving team gets a normalized handoff.",
+  "routing_rationale": [
+    "Matched rule bug-report-github because of category=bug_report.",
+    "Selected github_issue to generate a payload for engineering/triage."
+  ],
+  "adapter_behavior": "Builds an issue-style title, body, labels, and routing fields without calling GitHub.",
+  "required_fields": [
+    "title",
+    "details",
+    "owner",
+    "reproduction details",
+    "affected system"
+  ],
+  "missing_fields": [],
   "warnings": [
     "High-priority items should be acknowledged before async handoff delays accumulate."
   ],
@@ -119,11 +134,13 @@ The root page provides a one-screen interface for:
 - tags
 - optional destination hint
 
-It then previews or simulates the handoff decision without requiring a separate API client.
+It then previews or simulates the handoff decision without requiring a separate API client. The page also loads `GET /handoff/rules` so reviewers can inspect active routing rules, adapter contracts, required fields, and dry-run delivery modes.
 
 ## Design Notes
 
 - The routing logic is intentionally deterministic so every handoff decision is explainable.
+- `GET /handoff/rules` exposes the active policy instead of hiding routing rules inside implementation details.
+- Preview and simulated dispatch modes generate payloads locally and never call live downstream systems.
 - This project complements `ops-intake-hub` by taking normalized work and deciding where it should be sent.
 - It complements `workflow-copilot` by focusing on downstream delivery rather than planning quality.
 - It complements `rag-eval-lab` by demonstrating adapter-oriented backend integration design instead of evaluation infrastructure.
